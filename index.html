@@ -110,6 +110,7 @@
     <div class="v2-m-promo">
       <h2><span class="ta">சங்கல்பம் – உங்கள் ஆன்மீகத் தேவைகளுக்கான ஒரே இடம்!</span><span class="en">Sankalpam – one place for your spiritual needs!</span></h2>
       <p><span class="ta">பஞ்சாங்கம், தினசரி ராசிபலன், பூஜை வழிகாட்டிகள் மற்றும் உங்களுக்கு அருகிலுள்ள சேவைகள்.</span><span class="en">Panchangam, daily Rasi Palan, pooja guides and services near you.</span></p>
+          <div class="v2-acts"><a class="v2-btn gold" href="#downloads"><span class="ta">பூஜை வழிகாட்டிகள் (PDF)</span><span class="en">Pooja Guides (PDF)</span></a><a class="v2-btn line" href="#panchang"><span class="ta">இன்றைய பஞ்சாங்கம்</span><span class="en">Today's Panchangam</span></a></div>
     </div>
   </div>
   <div class="v2-ann"><span class="ta">இன்றைய பஞ்சாங்கம் • தினசரி ராசிபலன் • சிறப்பு தினங்கள்</span><span class="en">Daily Panchangam • Daily Rasi Palan • Special days</span></div>
@@ -204,12 +205,17 @@
   var d=+parts.find(function(p){return p.type==='day'}).value,m=+parts.find(function(p){return p.type==='month'}).value,y=parts.find(function(p){return p.type==='year'}).value;
   var e1=document.getElementById('v2-edate'),t1=document.getElementById('v2-tdate'),t2=document.getElementById('v2-tdate-en');
   if(e1)e1.textContent=en;
-  if(t1)t1.textContent=d+' '+TA[m-1]+' '+y;
-  if(t2)t2.textContent=en;
   var bd=document.getElementById('v2-bigday'),bt=document.getElementById('v2-bigmon-ta'),be=document.getElementById('v2-bigmon-en');
   if(bd)bd.textContent=d;
   if(bt)bt.textContent=TA[m-1]+' '+y;
   if(be)be.textContent=en.replace(/^\d+\s*/,'');
+  document.addEventListener('DOMContentLoaded',function(){
+    var C=window.SAPanchangCore;if(!C||!t1)return;
+    try{var r=C.calc({y:+y,m:m,d:d},{lat:13.0827,lon:80.2707},720);
+      t1.textContent=r.tamil.month[0]+' '+r.tamil.day;
+      if(t2)t2.textContent=r.tamil.month[1]+' '+r.tamil.day;
+    }catch(e){/* keep the blank field rather than a wrong date */}
+  });
 })();
 </script>
     </section>

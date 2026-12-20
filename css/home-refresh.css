@@ -71,3 +71,24 @@ body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .fa
 body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .faq-item summary,body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .faq-item > div{padding-left:2px;padding-right:2px}
 body:not(:has(.page[data-page="home"]:not([hidden]))) .pg-row{grid-template-columns:minmax(0,3fr) minmax(0,7fr);background:none}
 @media (max-width:560px){body:not(:has(.page[data-page="home"]:not([hidden]))) .pg-row{grid-template-columns:1fr}}
+
+/* ---- Phone home: headline and the two main actions come before the six tiles ---- */
+@media (max-width:559px){
+  #sa-v2 .v2-m{display:flex;flex-direction:column}
+  #sa-v2 .v2-m-hdr{order:0}#sa-v2 .v2-m-hero{order:1}#sa-v2 .v2-m-promo{order:2}#sa-v2 .v2-m-tiles{order:3}
+  #sa-v2 .v2-m-promo{margin-bottom:0}
+  #sa-v2 .v2-m-tiles{padding-bottom:calc(var(--nav-h,72px) + 28px)}
+  #sa-v2 .v2-m-promo .v2-acts{justify-content:center;margin-top:12px}
+  #sa-v2 .v2-m-promo .v2-btn{font-size:14px;padding:10px 14px}
+}
+
+/* ---- Inner-page header matches the home header: flat cream, thin rule, no ticker ---- */
+body:not(:has(.page[data-page="home"]:not([hidden]))) .site-header{background:#fff7e8;border-bottom:1px solid #ead7b5;box-shadow:none}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .sa-ticker{display:none!important}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .brand-tag{display:none}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .nav-inner a{border-radius:0;background:none!important;box-shadow:none!important;color:#5b020f;border-bottom:2px solid transparent}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .nav-inner a:hover{border-bottom-color:#c9973f}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .nav-inner a[aria-current="page"]{border-bottom-color:#7a0a10;color:#7a0a10}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .nav-inner a[data-nav="login"]{border:0;border-bottom:2px solid transparent;color:#5b020f}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .hdr-register{box-shadow:none;border-radius:10px}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .sa-size{opacity:.8;transform:scale(.88);transform-origin:right center}
