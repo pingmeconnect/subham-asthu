@@ -1,0 +1,59 @@
+/* Sankalpam home refresh. Loaded last. Tidies repeated parts of the home page; every rule is scoped to #sa-v2.
+   To undo: remove the <link> to this file in index.html. */
+
+/* Sections share one width. Before, some shrank to their content and sat in a narrow column on desktop. */
+#sa-v2 > .v2-sec,#sa-v2 > .v2-say{width:100%;align-self:stretch;margin-left:0;margin-right:0}
+#sa-v2 .v2-sec > .v2-wrap,#sa-v2 .v2-say > .v2-wrap{width:100%}
+
+/* Hero buttons (desktop hero) */
+#sa-v2 .v2-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+#sa-v2 .v2-btn.line{background:transparent;color:#fff6e6;border:1.5px solid rgba(255,246,230,.6)}
+#sa-v2 .v2-btn.line:hover{background:rgba(255,255,255,.12)}
+#sa-v2 .v2-hero .v2-acts .v2-btn{min-width:0}
+@media (min-width:900px){#sa-v2 .v2-hero .v2-acts{justify-content:flex-start}}
+
+/* Panchangam: big date beside the details */
+#sa-v2 .v2-bigday{display:flex;flex-direction:row;align-items:baseline;gap:10px;margin:0 0 12px;color:#5b020f}
+#sa-v2 .v2-bigday b{font-size:56px;line-height:1;font-weight:800;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+#sa-v2 .v2-bigday span{font-size:16px;font-weight:600;color:#7a0a10}
+@media (min-width:720px){
+  #sa-v2 .v2-panel{display:grid;grid-template-columns:auto 1fr;column-gap:40px;align-items:start;padding:22px 26px}
+  #sa-v2 .v2-bigday{grid-row:1 / span 2;flex-direction:column;align-items:flex-start;gap:6px;margin:0;min-width:150px}
+  #sa-v2 .v2-bigday b{font-size:112px}
+  #sa-v2 .v2-bigday span{font-size:18px}
+  #sa-v2 .v2-panel .v2-pending{margin-top:14px}
+}
+
+/* Rasi Palan: sign and today's reading only. Romanised name and the twelve "Read more" links are hidden. */
+#sa-v2 .v2-rasi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sa-v2 .v2-rcard{min-height:0;padding:10px 12px;gap:2px}
+#sa-v2 .v2-rcard small,#sa-v2 .v2-rcard > a{display:none}
+#sa-v2 .v2-rcard .pv{margin:0;font-size:13px}
+@media (min-width:560px){#sa-v2 .v2-rasi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){#sa-v2 .v2-rasi{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Services: a plain list instead of four cards with a button each */
+#sa-v2 .v2-svc{grid-template-columns:1fr!important;gap:0;border-top:2px solid #7a0a10}
+#sa-v2 .v2-svc .v2-scard,#sa-v2 .v2-svc .v2-scard.v2-hl{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:16px;row-gap:0;align-items:center;background:none;border:0;border-bottom:1px solid #ead7b5;border-radius:0;box-shadow:none;padding:12px 4px}
+#sa-v2 .v2-svc .v2-scard .ti{width:56px;height:56px;margin:0;grid-row:1 / span 2}
+#sa-v2 .v2-svc .v2-scard b{align-self:end;font-size:18px}
+#sa-v2 .v2-svc .v2-scard p{align-self:start;flex:none}
+#sa-v2 .v2-svc .v2-scard .v2-btn{grid-column:3;grid-row:1 / span 2;min-width:104px}
+@media (max-width:420px){
+  #sa-v2 .v2-svc .v2-scard,#sa-v2 .v2-svc .v2-scard.v2-hl{grid-template-columns:48px minmax(0,1fr)}
+  #sa-v2 .v2-svc .v2-scard .ti{width:48px;height:48px}
+  #sa-v2 .v2-svc .v2-scard .v2-btn{grid-column:1 / -1;grid-row:auto;margin-top:8px}
+}
+
+/* How it works: one row of four on desktop, no boxes */
+#sa-v2 .v2-steps{gap:14px}
+#sa-v2 .v2-step{background:none;border:0;border-top:3px solid #c9973f;border-radius:0;padding:12px 8px 6px 46px}
+#sa-v2 .v2-step .n{left:0;top:10px}
+@media (min-width:900px){#sa-v2 .v2-sec .v2-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Payment sentence: a full-width band */
+#sa-v2 .v2-say{background:linear-gradient(90deg,#5b020f,#7b050d 50%,#5b020f);color:#fff3d6;padding:30px 0}
+#sa-v2 .v2-say .v2-notice{margin:0;padding:0;background:none;border:0;border-radius:0;color:inherit;font-size:clamp(18px,3vw,28px);font-weight:700;line-height:1.5;max-width:34ch}
+#sa-v2 .v2-say .v2-wrap{padding-top:0;padding-bottom:0}
+
+@media (prefers-reduced-motion:reduce){#sa-v2 *{transition:none!important;animation:none!important}}
