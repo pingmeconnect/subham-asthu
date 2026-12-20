@@ -57,3 +57,17 @@
 #sa-v2 .v2-say .v2-wrap{padding-top:0;padding-bottom:0}
 
 @media (prefers-reduced-motion:reduce){#sa-v2 *{transition:none!important;animation:none!important}}
+
+/* ---- Inner pages (everything except home): same language as the home page ----
+   Prefixed like theme-pages.css so these win over its rules. */
+body:not(:has(.page[data-page="home"]:not([hidden]))) .card{background:#fffaf0;box-shadow:none;border:1px solid #ead7b5;border-radius:14px}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .card > h1:first-child{position:relative;padding-bottom:18px;margin-bottom:26px!important;color:#5b020f}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .card > h1:first-child::after{width:36px;height:3px;border-radius:2px;background:#c9973f}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .card .card,body:not(:has(.page[data-page="home"]:not([hidden]))) .card .dl-card,body:not(:has(.page[data-page="home"]:not([hidden]))) .card .acct-box{box-shadow:none}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="about"] .card > :not(h1),body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .card > :not(h1),
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="privacy"] .card > :not(h1),body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="terms"] .card > :not(h1),
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="disclaimers"] .card > :not(h1),body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="help"] .card > :not(h1){max-width:78ch}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .faq-item,body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .card .faq-item,body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .faq-item[open]{background:none;border:0;border-bottom:1px solid #ead7b5;border-radius:0;box-shadow:none}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .faq-item summary,body:not(:has(.page[data-page="home"]:not([hidden]))) .page[data-page="faq"] .faq-item > div{padding-left:2px;padding-right:2px}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .pg-row{grid-template-columns:minmax(0,3fr) minmax(0,7fr);background:none}
+@media (max-width:560px){body:not(:has(.page[data-page="home"]:not([hidden]))) .pg-row{grid-template-columns:1fr}}
