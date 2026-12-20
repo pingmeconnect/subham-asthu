@@ -96,3 +96,15 @@ body:not(:has(.page[data-page="home"]:not([hidden]))) .sa-size{opacity:.8;transf
 /* Contrast fix: the active tab was maroon text on a maroon button (theme-pages.css recolours every link). */
 body:not(:has(.page[data-page="home"]:not([hidden]))) .page .as-tabs a.is-on,
 body:not(:has(.page[data-page="home"]:not([hidden]))) .page a.is-on{color:#fff2d6!important;background:#6b0b12;border-color:#6b0b12}
+
+/* ---- Readability: one clear Tamil sans, larger body, firmer text colour ----
+   Headings were Noto Serif Tamil (decorative) and body Hind Madurai (thin, small). The brand wordmark keeps its serif. */
+:root{--font-head-ta:"Noto Sans Tamil","Hind Madurai",sans-serif;--font-body-ta:"Noto Sans Tamil","Hind Madurai",sans-serif}
+body{font-size:17.5px;line-height:1.8;font-weight:450}
+html:not([data-lang="en"]) .page p,html:not([data-lang="en"]) .page li,html:not([data-lang="en"]) .page dd{line-height:1.85}
+body:not(:has(.page[data-page="home"]:not([hidden]))){--ink:#2a1816;--muted:#4f3b36}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .card > h1:first-child{font-weight:700;line-height:1.4}
+body:not(:has(.page[data-page="home"]:not([hidden]))) .card h2,body:not(:has(.page[data-page="home"]:not([hidden]))) .card h3{font-weight:700}
+.brand-name .bn-ta{font-family:"Noto Serif Tamil",serif}
+.pg-row,.pg-row *{font-size:inherit}
+@media (max-width:560px){body{font-size:17px}}
