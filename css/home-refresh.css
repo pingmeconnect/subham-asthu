@@ -92,3 +92,7 @@ body:not(:has(.page[data-page="home"]:not([hidden]))) .nav-inner a[aria-current=
 body:not(:has(.page[data-page="home"]:not([hidden]))) .nav-inner a[data-nav="login"]{border:0;border-bottom:2px solid transparent;color:#5b020f}
 body:not(:has(.page[data-page="home"]:not([hidden]))) .hdr-register{box-shadow:none;border-radius:10px}
 body:not(:has(.page[data-page="home"]:not([hidden]))) .sa-size{opacity:.8;transform:scale(.88);transform-origin:right center}
+
+/* Contrast fix: the active tab was maroon text on a maroon button (theme-pages.css recolours every link). */
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page .as-tabs a.is-on,
+body:not(:has(.page[data-page="home"]:not([hidden]))) .page a.is-on{color:#fff2d6!important;background:#6b0b12;border-color:#6b0b12}
