@@ -108,3 +108,10 @@ body:not(:has(.page[data-page="home"]:not([hidden]))) .card h2,body:not(:has(.pa
 .brand-name .bn-ta{font-family:"Noto Serif Tamil",serif}
 .pg-row,.pg-row *{font-size:inherit}
 @media (max-width:560px){body{font-size:17px}}
+
+/* App prompt: a small card bottom-right on laptops instead of a full-width bar */
+@media (min-width:820px){
+  .install-bar{left:auto;right:20px;bottom:20px;width:min(380px,calc(100vw - 40px));border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(40,6,10,.35)}
+  .install-bar .ib-text{font-size:.9rem;line-height:1.5}
+  body.has-install-bar{padding-bottom:0}
+}
