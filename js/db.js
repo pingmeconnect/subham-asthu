@@ -37,5 +37,29 @@
     });
   }
 
+  function watch(check){
+ let busy=false
+ const poll=async()=>{
+  if(busy||document.hidden)return
+  busy=true
+  try{await check()}catch{}finally{busy=false}
+ }
+ addEventListener('pageshow',poll)
+ addEventListener('online',poll)
+ addEventListener('focus',poll)
+ document.addEventListener('visibilitychange',poll)
+ setInterval(poll,5000)
+ poll()
+}
+  if(tabToken())watch(async()=>{
+    const t=tabToken()
+    if(!t)return
+    const r=await client.rpc('sa_me',{p_token:t}).abortSignal(AbortSignal.timeout(8000))
+    if(!r.error&&r.data===null&&tabToken()===t){
+      sessionStorage.removeItem(biKey)
+      document.documentElement.replaceChildren()
+      location.replace('/?locked=1')
+    }
+  })
   window.SADB = { rpc: rpc, token: token, setToken: setToken };
 })();
