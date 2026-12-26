@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Sankalpam · Bharani sign-in</title>
+<style>body{font:18px system-ui;max-width:30rem;margin:15vh auto;padding:1rem;color:#492916;background:#fff9ed}a{color:#953a09}</style>
+<h1>Sankalpam</h1><p id="status">Checking your Bharani sign-in…</p><a href="/#admin">Use existing login</a>
+<script>
+(async()=>{
+ const code=location.hash.slice(1)
+ history.replaceState(null,'','/bharani.html')
+ const status=document.getElementById('status')
+ try{
+ if(!/^[a-f0-9]{64}$/.test(code)||window.top!==window.self)throw Error()
+ if(localStorage.getItem('subham-asthu-session')&&!confirm('Open Bharani admin in this tab? Your saved mobile login will stay unchanged.')){
+ status.textContent='Sign-in cancelled.';return
+ }
+ const res=await fetch('https://gawzcdhuhbbbjohnnixz.supabase.co/functions/v1/bharani-launch',{method:'POST',body:code,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
+ const token=await res.text()
+ if(!res.ok||!/^[a-f0-9]{64}$/.test(token))throw Error()
+ sessionStorage.setItem('sa-bharani-tab-v1',token)
+ location.replace('/#admin')
+ }catch{status.textContent='Sign-in expired or unavailable. Please start again from Master Admin.'}
+})()
+</script></html>
