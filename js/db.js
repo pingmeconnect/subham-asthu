@@ -9,12 +9,21 @@
   var cfg = window.SA_CONFIG;
   var client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY);
 
+  var biKey = 'sa-bharani-tab-v1';
+  function tabToken() {
+    try { return sessionStorage.getItem(biKey); } catch (_) { return null; }
+  }
   function token() {
+    if (tabToken()) return tabToken();
     try { return localStorage.getItem(SESSION_KEY) || ''; } catch (e) { return ''; }
   }
 
   function setToken(t) {
     try {
+      if (tabToken()) {
+        sessionStorage.removeItem(biKey);
+        if (!t) return;
+      }
       if (t) localStorage.setItem(SESSION_KEY, t);
       else localStorage.removeItem(SESSION_KEY);
     } catch (e) { /* session kept for this page only */ }
