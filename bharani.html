@@ -4,7 +4,7 @@
 <h1>Sankalpam</h1><p id="status">Checking your Bharani sign-in…</p><a href="/#admin">Use existing login</a>
 <script>
 (async()=>{
- const code=location.hash.slice(1)
+ const approvals=location.search==='?approvals=1',code=location.hash.slice(1)
  history.replaceState(null,'','/bharani.html')
  const status=document.getElementById('status')
  try{
@@ -16,7 +16,7 @@
  const token=await res.text()
  if(!res.ok||!/^[a-f0-9]{64}$/.test(token))throw Error()
  sessionStorage.setItem('sa-bharani-tab-v1',token)
- location.replace('/#admin')
+ location.replace(approvals?'/?approvals=1#admin':'/#admin')
  }catch{status.textContent='Sign-in expired or unavailable. Please start again from Master Admin.'}
 })()
 </script></html>
