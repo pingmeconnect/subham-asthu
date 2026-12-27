@@ -43,7 +43,7 @@
   var fullP = {}, followData = null, bookPrefs = {}, offersList = [], editVendor = null, editOffer = null, offerImage = null, partnerPhoto = null;
   var contactData = { messages: [], new_count: 0 };
   var helpReqData = { requests: [], open_count: 0 };
-  var tab = 'home'; // home | orders | bookings | people | stores | poojas | messages | settings
+  var tab = location.search==='?approvals=1' && location.hash==='#admin' ? 'people' : 'home'; // home | orders | bookings | people | stores | poojas | messages | settings
   var orderFilter = 'waiting_for_confirmation';
   var bookingFilter = 'soon';
   var peopleFilter = 'approve';
