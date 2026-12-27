@@ -9,9 +9,6 @@
  const status=document.getElementById('status')
  try{
  if(!/^[a-f0-9]{64}$/.test(code)||window.top!==window.self)throw Error()
- if(localStorage.getItem('subham-asthu-session')&&!confirm('Open Bharani admin in this tab? Your saved mobile login will stay unchanged.')){
- status.textContent='Sign-in cancelled.';return
- }
  const res=await fetch('https://gawzcdhuhbbbjohnnixz.supabase.co/functions/v1/bharani-launch',{method:'POST',body:code,credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
  const token=await res.text()
  if(!res.ok||!/^[a-f0-9]{64}$/.test(token))throw Error()
